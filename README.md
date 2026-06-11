@@ -220,3 +220,7 @@ MIT — see [LICENSE](LICENSE).
 - Kumar, Liang & Ma (2019), *Verified Uncertainty Calibration* (debiased estimators).
 - Murphy (1973), *A New Vector Partition of the Probability Score* (Brier decomposition).
 - Platt (1999), *Probabilistic Outputs for Support Vector Machines* (Platt scaling).
+
+---
+
+*`calibstats` is part of a statistical-rigor-for-AI-evals toolkit: [deltagate](https://github.com/yongzhe2160cs/eval-reliability) (paired-delta validation for eval comparisons), [agentrel](https://github.com/yongzhe2160cs/agent-eval-reliability) (reliability stats for stochastic agent evals), [leaderboard-ci](https://github.com/yongzhe2160cs/leaderboard-reliability) (leaderboard re-ranking with CIs and tie bands). Full portfolio: [github.com/yongzhe2160cs](https://github.com/yongzhe2160cs).*
