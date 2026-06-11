@@ -8,7 +8,7 @@ overstates how much you know.
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 
 import numpy as np
@@ -101,7 +101,7 @@ def bootstrap_ci(
 def bootstrap_metrics(
     probs: NDArray | list,
     labels: NDArray | list,
-    statistics: dict[str, Statistic],
+    statistics: Mapping[str, Statistic],
     *,
     n_boot: int = 2000,
     alpha: float = 0.05,

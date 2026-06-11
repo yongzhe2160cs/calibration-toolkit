@@ -82,18 +82,14 @@ def calibration_report(
     statistics = {
         "ece": lambda p, y: calibration_error(p, y, n_bins=n_bins, strategy="uniform"),
         "ace": lambda p, y: calibration_error(p, y, n_bins=n_bins, strategy="quantile"),
-        "mce": lambda p, y: calibration_error(
-            p, y, n_bins=n_bins, strategy="uniform", norm="max"
-        ),
+        "mce": lambda p, y: calibration_error(p, y, n_bins=n_bins, strategy="uniform", norm="max"),
         "debiased_ece": lambda p, y: calibration_error(
             p, y, n_bins=n_bins, strategy=strategy, norm="l2", debias=True
         ),
         "brier": brier_score,
         "nll": nll,
     }
-    metrics = bootstrap_metrics(
-        probs, labels, statistics, n_boot=n_boot, alpha=alpha, seed=seed
-    )
+    metrics = bootstrap_metrics(probs, labels, statistics, n_boot=n_boot, alpha=alpha, seed=seed)
     components = brier_decomposition(probs, labels, n_bins=n_bins, strategy=strategy)
     return CalibrationReport(
         n=int(labels.shape[0]),

@@ -92,9 +92,7 @@ def reliability_diagram(
 
     if ax is None:
         if show_hist:
-            fig, (ax, ax_h) = plt.subplots(
-                2, 1, figsize=(5, 6), height_ratios=[3, 1], sharex=True
-            )
+            fig, (ax, ax_h) = plt.subplots(2, 1, figsize=(5, 6), height_ratios=[3, 1], sharex=True)
         else:
             fig, ax = plt.subplots(figsize=(5, 5))
             ax_h = None
@@ -103,9 +101,7 @@ def reliability_diagram(
 
     ax.plot([0, 1], [0, 1], "--", color="gray", linewidth=1, label="perfect")
     width = 1.0 / max(n_bins, 1) * 0.9 if strategy == "uniform" else None
-    yerr = np.vstack(
-        [data.accuracy - data.acc_low, data.acc_high - data.accuracy]
-    )
+    yerr = np.vstack([data.accuracy - data.acc_low, data.acc_high - data.accuracy])
     if width is not None:
         ax.bar(
             data.confidence,
